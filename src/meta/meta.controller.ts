@@ -63,7 +63,12 @@ export class MetaController {
       }
       children.push(secretSyncResult.secret);
     } else {
-      lastSynced = new Date().toISOString();
+      // Only stamp a new time when the destination changes. A status that
+      // changes on every sync makes Metacontroller call the hook again at
+      // once, which is a hot loop for a request that stays NotReady.
+      if (!secretSyncResult.inSync) {
+        lastSynced = new Date().toISOString();
+      }
       children.push(secretSyncResult.secret);
     }
 

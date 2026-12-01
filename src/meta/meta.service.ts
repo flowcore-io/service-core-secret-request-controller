@@ -13,6 +13,8 @@ export class MetaService {
 
   async createSecret(input: SyncInput): Promise<{
     status: "Ready" | "NotReady";
+    /** True when the destination secret already holds the desired data. */
+    inSync: boolean;
     secret: Secret;
   }> {
     let status: "Ready" | "NotReady" = "Ready";
@@ -41,7 +43,9 @@ export class MetaService {
       status = "NotReady";
     }
 
-    if (_.isEqual(existingSecret?.data, data)) {
+    const inSync = _.isEqual(existingSecret?.data, data);
+
+    if (inSync) {
       status = "Ready";
     }
 
@@ -57,6 +61,7 @@ export class MetaService {
 
     return {
       status: status,
+      inSync,
       secret: {
         apiVersion: "v1",
         kind: "Secret",
