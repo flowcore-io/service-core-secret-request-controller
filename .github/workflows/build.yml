@@ -64,4 +64,10 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: flowcoreio/${{ steps.package.outputs.value }}:${{ steps.version.outputs.value }},flowcoreio/${{ steps.package.outputs.value }}:latest
+          # Docker Hub is the public image. ECR is the image that the Flowcore
+          # platform clusters run (platform-core-manifests reads
+          # core-secret-request-controller from ECR).
+          tags: |
+            flowcoreio/${{ steps.package.outputs.value }}:${{ steps.version.outputs.value }}
+            flowcoreio/${{ steps.package.outputs.value }}:latest
+            ${{ steps.login-ecr.outputs.registry }}/core-secret-request-controller:${{ steps.version.outputs.value }}
