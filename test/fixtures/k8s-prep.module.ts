@@ -81,6 +81,7 @@ EOF`);
     name: string,
     sourceName: string,
     destinationName: string,
+    keys?: string[],
   ) {
     this.logger.info(`Creating resource for ${name}`);
     const templateResource = fs
@@ -96,7 +97,13 @@ EOF`);
       name,
     });
 
-    const loadedYaml = yaml.load(parsed);
+    const loadedYaml = yaml.load(parsed) as {
+      spec: { keys?: string[] };
+    };
+
+    if (keys) {
+      loadedYaml.spec.keys = keys;
+    }
 
     console.log(yaml.dump(loadedYaml));
 

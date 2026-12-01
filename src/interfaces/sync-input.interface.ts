@@ -15,6 +15,11 @@ export type SyncInput = {
         name: string;
         namespace: string;
       };
+      /**
+       * Optional list of keys to copy from the source secret. When it is
+       * absent, the controller copies every key.
+       */
+      keys?: string[];
     };
     status?: {
       lastSynced?: string;

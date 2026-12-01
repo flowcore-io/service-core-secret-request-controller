@@ -32,12 +32,27 @@ export class MetaService {
       throw new Error("Related secret not found");
     }
 
+    const { data, missingKeys } = this.selectData(
+      relatedSecret.data,
+      input.parent.spec.keys,
+    );
+
     if (!existingSecret) {
       status = "NotReady";
     }
 
-    if (_.isEqual(existingSecret?.data, relatedSecret.data)) {
+    if (_.isEqual(existingSecret?.data, data)) {
       status = "Ready";
+    }
+
+    if (missingKeys.length > 0) {
+      // Key names only. Never log the secret data.
+      this.logger.warn(`Requested keys not found in source secret`, {
+        secretRequest: input.parent.metadata.name,
+        sourceSecret: input.parent.spec.sourceSecret,
+        missingKeys,
+      });
+      status = "NotReady";
     }
 
     return {
@@ -50,8 +65,34 @@ export class MetaService {
           namespace: input.parent.spec.destinationSecret.namespace,
         },
         type: relatedSecret.type,
-        data: relatedSecret.data,
+        data,
       },
     };
+  }
+
+  /**
+   * Applies the optional `spec.keys` filter. Without a filter the full data
+   * map is returned, which is the original behavior.
+   */
+  private selectData(
+    sourceData: { [name: string]: string },
+    keys?: string[],
+  ): { data: { [name: string]: string }; missingKeys: string[] } {
+    if (!keys || keys.length === 0) {
+      return { data: sourceData, missingKeys: [] };
+    }
+
+    const data: { [name: string]: string } = {};
+    const missingKeys: string[] = [];
+
+    for (const key of new Set(keys)) {
+      if (Object.prototype.hasOwnProperty.call(sourceData, key)) {
+        data[key] = sourceData[key];
+      } else {
+        missingKeys.push(key);
+      }
+    }
+
+    return { data, missingKeys };
   }
 }

@@ -112,6 +112,39 @@ describe("Org Event Source Controller (e2e)", () => {
     );
   });
 
+  it("should copy only the requested keys", async () => {
+    const secretName =
+      `${faker.word.adjective()}-${faker.word.noun()}`.toLowerCase();
+
+    await k8sPrep.createSourceSecret(secretName, {
+      wanted: Buffer.from("world", "utf8").toString("base64"),
+      unwanted: Buffer.from("private", "utf8").toString("base64"),
+    });
+
+    await k8sPrep.createSecretRequest(
+      `${secretName}-sr`,
+      secretName,
+      `${secretName}-keys`,
+      ["wanted"],
+    );
+    await waitForExpect(
+      async () => {
+        const keys = exec(
+          `kubectl get secret ${secretName}-keys -n temp-org -o go-template='{{range $k, $v := .data}}{{$k}} {{end}}'`,
+          {
+            silent: true,
+          },
+        )
+          .stdout.trim()
+          .split(" ");
+        console.log("Secret Keys: ", keys);
+        expect(keys).toEqual(["wanted"]);
+      },
+      450000,
+      5000,
+    );
+  });
+
   afterAll(async () => {
     await app.close();
     await receiver.close();
