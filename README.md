@@ -86,6 +86,32 @@ spec:
     namespace: destination-secret-namespace
 ```
 
+### Copy only selected keys
+
+By default the controller copies every key of the source secret. Add the optional `keys` list to copy only the named keys:
+
+```yaml
+apiVersion: flowcore.io/v1
+kind: SecretRequest
+metadata:
+  name: my-single-key-request
+spec:
+  sourceSecret:
+    name: source-secret-name
+    namespace: source-secret-namespace
+  destinationSecret:
+    name: destination-secret-name
+    namespace: destination-secret-namespace
+  keys:
+    - only-this-key
+```
+
+- The destination secret contains only the listed keys. A key keeps its name.
+- When `keys` is absent, the behavior does not change: all keys are copied.
+- When the source secret lacks a listed key, the controller copies the keys that exist, logs the names of the absent keys, and sets `status.resource` to `NotReady`. It tries again every 10 seconds.
+- The destination secret keeps the `type` of the source secret. A typed secret, such as `kubernetes.io/tls`, must keep the keys that its type requires.
+- The `keys` field needs the updated CRD. An older CRD removes the field, and the controller then copies every key.
+
 ## Development
 
 To start using the project just configure it using:
