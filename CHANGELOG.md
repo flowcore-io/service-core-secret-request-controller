@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* stop the resync loop for a request that stays NotReady ([#10](https://github.com/flowcore-io/service-core-secret-request-controller/issues/10)) ([e6639f2](https://github.com/flowcore-io/service-core-secret-request-controller/commit/e6639f25a6192ec769fd2ea1f14ceb17a9cb9c97))
+
 ## [1.1.0](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.0.5...v1.1.0) (2026-12-01)
 
 
