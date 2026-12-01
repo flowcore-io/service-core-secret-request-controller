@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.0.5...v1.1.0) (2026-12-01)
+
+
+### Features
+
+* add optional keys filter to SecretRequest ([#8](https://github.com/flowcore-io/service-core-secret-request-controller/issues/8)) ([40e6c67](https://github.com/flowcore-io/service-core-secret-request-controller/commit/40e6c67bf1f9d8ee8e528d07e4b0208c2cde90e7))
+
 ## [1.0.5](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.0.4...v1.0.5) (2024-05-15)
 
 
