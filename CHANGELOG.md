@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.1.1...v1.1.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* publish the release image to ECR ([#12](https://github.com/flowcore-io/service-core-secret-request-controller/issues/12)) ([06c5850](https://github.com/flowcore-io/service-core-secret-request-controller/commit/06c5850863da0f66f05762b8718fec6f6506a00d))
+
 ## [1.1.1](https://github.com/flowcore-io/service-core-secret-request-controller/compare/v1.1.0...v1.1.1) (2026-12-01)
 
 
