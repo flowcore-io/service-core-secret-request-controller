@@ -49,7 +49,7 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v1
       - name: Start Dependencies
         run: |
-          docker-compose -f test/docker/docker-compose.yaml up -d
+          docker compose -f test/docker/docker-compose.yaml up -d
           chmod +x test/docker/await-testing.sh
           test/docker/await-testing.sh
       - name: Test
